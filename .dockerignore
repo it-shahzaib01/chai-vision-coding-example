@@ -1,0 +1,56 @@
+# VCS
+.git
+.gitignore
+
+# Python caches and artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+.python-version
+
+# Virtual environments
+venv/
+.venv/
+
+# Environment files
+.env
+.env.*
+
+# Tool caches
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Editors/OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Docker/compose local
+.docker/
+docker-compose.override.yml
+
+# Local data
+orders.db
+*.sqlite3
+*.db
+
+# Tests (not needed in production image)
+tests/
+
+# Node (if any)
+node_modules/
+
+# Docs/site (if generated)
+site/
+

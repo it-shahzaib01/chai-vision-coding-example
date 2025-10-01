@@ -1,0 +1,158 @@
+{
+	"info": {
+		"_postman_id": "4e306b53-c14a-44ae-9bd6-a7707042b316",
+		"name": "chai-vision-coding-example",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "32835313"
+	},
+	"item": [
+		{
+			"name": "create order",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"order_id\": \"ORD-1001\",\n    \"vendor_id\": \"VENDOR-ACME\",\n    \"items\": [\n      {\"name\": \"Widget A\", \"quantity\": 2, \"price\": 19.99},\n      {\"name\": \"Widget B\", \"quantity\": 1, \"price\": 9.50}\n    ],\n    \"priority\": true,\n    \"address_line1\": \"123 Market St\",\n    \"city\": \"San Francisco\",\n    \"state\": \"CA\",\n    \"postal_code\": \"94105\",\n    \"country\": \"USA\"\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8000/api/v1/orders/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"v1",
+						"orders",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "list vender orders",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8000/api/v1/orders/VENDOR-ACME",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"v1",
+						"orders",
+						"VENDOR-ACME"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "filtered vendor orders list",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8000/api/v1/orders/VENDOR-ACME?start_date=2025-10-01T00:00:00Z&end_date=2025-10-31T23:59:59Z&priority=true&limit=5&offset=0",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"v1",
+						"orders",
+						"VENDOR-ACME"
+					],
+					"query": [
+						{
+							"key": "start_date",
+							"value": "2025-10-01T00:00:00Z"
+						},
+						{
+							"key": "end_date",
+							"value": "2025-10-31T23:59:59Z"
+						},
+						{
+							"key": "priority",
+							"value": "true"
+						},
+						{
+							"key": "limit",
+							"value": "5"
+						},
+						{
+							"key": "offset",
+							"value": "0"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "vender orders summary",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8000/api/v1/orders/summary/VENDOR-ACME",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"v1",
+						"orders",
+						"summary",
+						"VENDOR-ACME"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "check order status by id",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8000/api/v1/orders/status/ORD-1001",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"v1",
+						"orders",
+						"status",
+						"ORD-1001"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
